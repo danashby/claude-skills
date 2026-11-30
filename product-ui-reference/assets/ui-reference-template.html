@@ -1,0 +1,161 @@
+<meta charset="utf-8">
+<title>[Product] UI Reference</title>
+<style>
+  /* Page chrome (the document around the prototype): light by default, dark when the viewer is. */
+  :root {
+    --page-bg: #f8f9fa; --card-bg: #ffffff; --ink: #111827; --ink-2: #374151; --ink-3: #4b5563;
+    --rule: #e5e7eb; --soft: #f3f4f6; --brand: #085041; --brand-2: #1d6b55; --heading: #085041;
+    --warn-bg: #fff7ed; --warn-ink: #7c2d12; --warn-bdr: #c2410c; --code-bg: #f3f4f6;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; --mono: ui-monospace, 'Courier New', monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --page-bg: #14191a; --card-bg: #1c2223; --ink: #f4f4f5; --ink-2: #c4c4cc; --ink-3: #a0a0a8;
+    --rule: #333b3c; --soft: #232a2b; --heading: #9fe1cb; --warn-bg: #2b1f0f; --warn-ink: #fdba74; --code-bg: #232a2b; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --page-bg: #14191a; --card-bg: #1c2223; --ink: #f4f4f5; --ink-2: #c4c4cc; --ink-3: #a0a0a8;
+    --rule: #333b3c; --soft: #232a2b; --heading: #9fe1cb; --warn-bg: #2b1f0f; --warn-ink: #fdba74; --code-bg: #232a2b; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); background: var(--page-bg); color: var(--ink); font-size: 15px; line-height: 1.6; }
+  .page-header { background: var(--brand); color: #fff; padding: 2.5rem 16px; }
+  .page-header .inner, .container { max-width: 1040px; margin: 0 auto; }
+  .page-header h1 { margin: 0 0 6px; font-size: 2rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .page-header p { margin: 0; color: #fff; opacity: 0.9; max-width: 640px; }
+  .badge { background: #0f7a5a; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px; letter-spacing: .04em; }
+  .container { padding: 2rem 16px 4rem; }
+  h2 { color: var(--heading); font-size: 1.35rem; margin: 2.5rem 0 .5rem; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  h3 { margin: 1.2rem 0 .3rem; font-size: 1rem; }
+  p, li { color: var(--ink-2); }
+  code { font-family: var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+  .callout { border-left: 3px solid var(--warn-bdr); background: var(--warn-bg); color: var(--warn-ink); padding: 10px 14px; border-radius: 4px; margin: 1rem 0; }
+  .callout strong { color: inherit; }
+  /* Prototype stage */
+  .stage { background: var(--soft); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; overflow-x: auto; }
+  .nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .nav button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card-bg); color: var(--ink); cursor: pointer; }
+  .nav button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .theme-switch { font-size: 13px; color: var(--ink-3); display: flex; gap: 6px; align-items: center; }
+  .theme-switch button { font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card-bg); color: var(--ink); cursor: pointer; }
+  /* The mock device. Its colours come from the PRODUCT's tokens (--app-*), separate from the page's. */
+  .app {
+    --app-bg: #ffffff; --app-row: #ffffff; --app-row-alt: #f7f7f8; --app-text: #1a1a1a; --app-text-2: #555b65;
+    --app-border: #e3e3e6; --app-primary: #085041; --app-on-primary: #ffffff; --app-chip: #e1f5ee; --app-chip-text: #085041;
+    width: 360px; max-width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--app-border);
+    background: var(--app-bg); color: var(--app-text); font-size: 13px; box-shadow: 0 4px 18px rgba(0,0,0,.08);
+  }
+  .app.dark { --app-bg: #1c1c1e; --app-row: #1c1c1e; --app-row-alt: #242427; --app-text: #f2f2f4; --app-text-2: #a0a0a8;
+    --app-border: #38383c; --app-primary: #0f7a5a; --app-on-primary: #ffffff; --app-chip: #16352d; --app-chip-text: #9fe1cb; }
+  .app-hdr { background: var(--app-primary); color: var(--app-on-primary); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  .screen { display: none; min-height: 420px; }
+  .screen.active { display: block; }
+  .row { padding: 10px 14px; border-bottom: 1px solid var(--app-border); background: var(--app-row); }
+  .row:nth-child(even) { background: var(--app-row-alt); }
+  .muted { color: var(--app-text-2); font-size: 12px; }
+  .chip { display: inline-block; background: var(--app-chip); color: var(--app-chip-text); border-radius: 10px; padding: 1px 8px; font-size: 11px; font-weight: 600; }
+  .btn { font: inherit; font-size: 12px; border-radius: 6px; padding: 6px 12px; border: 1px solid var(--app-border); background: var(--app-bg); color: var(--app-text); }
+  .btn.primary { background: var(--app-primary); border-color: var(--app-primary); color: var(--app-on-primary); }
+  .icon { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+  /* Documentation */
+  .screen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .screen-card { background: var(--card-bg); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; min-width: 0; }
+  .screen-card h3 { margin-top: 0; }
+  .ids { font-size: 12px; color: var(--ink-3); }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--ink-3); font-weight: 600; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--rule); vertical-align: -2px; margin-right: 6px; }
+</style>
+
+<!-- Inline icons (no icon font: the artifact viewer blocks most external stylesheets). Add symbols as needed. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header class="page-header">
+  <div class="inner">
+    <h1>[Product] <span class="badge">UI Reference v0.1</span></h1>
+    <p>Design reference for [Product]: interactive screens, design tokens and implementation notes. [One sentence on what the product is and who uses it.]</p>
+  </div>
+</header>
+
+<main class="container">
+  <h2>Interactive Prototype</h2>
+  <p>Click through every screen with the buttons below. Switch the prototype between light and dark to check both themes.</p>
+
+  <div class="stage">
+    <div class="nav" role="group" aria-label="Screens">
+      <!-- One button per screen. data-screen matches the screen's id suffix. -->
+      <button type="button" data-screen="home" aria-pressed="true">[Home]</button>
+      <button type="button" data-screen="detail" aria-pressed="false">[Detail]</button>
+      <button type="button" data-screen="settings" aria-pressed="false">Settings</button>
+    </div>
+    <div class="theme-switch">Prototype theme:
+      <button type="button" data-theme-set="light">Light</button>
+      <button type="button" data-theme-set="dark">Dark</button>
+    </div>
+
+    <div class="app" id="app">
+      <div class="app-hdr"><span>[Product]</span><svg class="icon"><use href="#i-settings"/></svg></div>
+
+      <section class="screen active" id="screen-home" aria-label="[Home]">
+        <div class="row"><span class="chip">[Tag]</span> <span class="muted">[meta] · 10:23</span><div>[Realistic sample content, never lorem ipsum]</div></div>
+        <div class="row"><span class="chip">[Tag]</span> <span class="muted">[meta] · 10:31</span><div>[Second item]</div></div>
+        <div class="row" style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="button">[Secondary]</button><button class="btn primary" type="button">[Primary]</button></div>
+      </section>
+
+      <section class="screen" id="screen-detail" aria-label="[Detail]">
+        <div class="row"><svg class="icon"><use href="#i-back"/></svg> <strong>[Detail screen]</strong></div>
+        <div class="row">[Fields, states and messages exactly as the product will show them]</div>
+      </section>
+
+      <section class="screen" id="screen-settings" aria-label="Settings">
+        <div class="row"><strong>Settings</strong></div>
+        <div class="row">[Each setting, its control and default]</div>
+      </section>
+    </div>
+  </div>
+
+  <h2>Screen Documentation</h2>
+  <p>Implementation notes for each screen, with the requirements and user stories it covers.</p>
+  <div class="screen-grid">
+    <div class="screen-card">
+      <h3>[Home]</h3>
+      <p class="ids">FR-01, FR-02 · US-01</p>
+      <ul>
+        <li><strong>[Element]:</strong> [behaviour, states, empty state, error text]</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Design Tokens</h2>
+  <p>Product colours, as named in the code. Each has a light and a dark value; text tokens meet WCAG 2.2 AA contrast (4.5:1) on their background.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>--app-primary</code></td><td><span class="swatch" style="background:#085041"></span>#085041</td><td><span class="swatch" style="background:#0f7a5a"></span>#0f7a5a</td><td>Header, primary buttons</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Key Behaviours for Implementation</h2>
+  <h3>[Behaviour, e.g. crash recovery]</h3>
+  <p>[How it works, where data is kept, what the user sees.]</p>
+  <div class="callout"><strong>Open question OQ-01:</strong> [What is unknown and what the UI does meanwhile.]</div>
+</main>
+
+<script>
+  // Screen navigation: buttons in .nav switch which .screen is shown.
+  const buttons = document.querySelectorAll('.nav button');
+  function show(name) {
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === 'screen-' + name));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.screen === name)));
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.screen)));
+  // Prototype theme: independent of the page theme, so both product themes can be reviewed.
+  document.querySelectorAll('[data-theme-set]').forEach((b) =>
+    b.addEventListener('click', () => document.getElementById('app').classList.toggle('dark', b.dataset.themeSet === 'dark')));
+</script>
