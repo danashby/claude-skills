@@ -12,6 +12,7 @@ Claude Skills are modular instruction sets that extend what Claude can do. Insta
 |-------|-------------|------|
 | 🔍 Exploratory Testing | Structured exploratory testing sessions using heuristics and oracles. Produces chartered, documented test notes. | [danashby/Exploratory-Testing-Skill](https://github.com/danashby/Exploratory-Testing-Skill) |
 | 🧭 Data-Driven Decisions | Guides you through structured questioning to surface data for informed decision making. Produces an ADR-style document with SWOT, pros/cons, and decision techniques. | [This repo](./data-driven-decisions/) |
+| 🎨 Website Design | Designs, redesigns, audits and launches distinctive static websites. Brand intake from a logo or 2-3 colours, real-content mockups, a design system, and a Chrome audit script for accessibility, mobile, SEO and privacy. | [This repo](./website-design/) |
 
 ## Installing a Skill
 
